@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f8f7f5;--white:#ffffff;--surface:#f2f0ed;
+    --bg:#f8f7f5;--white:#fff;--surface:#f2f0ed;
     --border:#dddbd7;--border-strong:#c4c1bc;
     --text:#1c1b19;--muted:#6b6963;--subtle:#9c9993;
     --accent:#1a3a5c;--accent-mid:#2d5986;--accent-light:#e8eef5;
@@ -19,22 +19,34 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:14px;}
 
+  /* LOGIN */
+  #login-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;}
+  #login-screen.hidden{display:none;}
+  .login-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:40px;width:100%;max-width:380px;}
+  .login-logo{font-weight:600;font-size:15px;margin-bottom:6px;}
+  .login-sub{font-size:13px;color:var(--subtle);margin-bottom:32px;}
+  .login-error{font-size:13px;color:var(--danger);margin-top:-8px;margin-bottom:12px;display:none;}
+  .login-error.show{display:block;}
+  .login-btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;}
+  .login-btn:hover{background:var(--accent-mid);}
+  .login-hint{font-size:11px;color:var(--subtle);text-align:center;margin-top:16px;font-family:var(--mono);}
+
   /* SIDEBAR */
-  .sidebar{width:240px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;}
+  .sidebar{width:220px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;}
   .sidebar-header{padding:24px 20px 20px;border-bottom:1px solid var(--border);}
   .sidebar-title{font-weight:600;font-size:15px;letter-spacing:-.01em;}
   .sidebar-sub{font-size:11px;color:var(--subtle);font-family:var(--mono);margin-top:3px;}
-  .nav-section{padding:12px 0;}
-  .nav-label{padding:6px 20px 4px;font-family:var(--mono);font-size:10px;color:var(--subtle);letter-spacing:.1em;text-transform:uppercase;}
   .nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;color:var(--muted);font-size:14px;transition:all .12s;border-left:2px solid transparent;}
   .nav-item:hover{color:var(--text);background:var(--surface);}
   .nav-item.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-light);}
-  .sidebar-footer{margin-top:auto;padding:20px;border-top:1px solid var(--border);}
-  .btn-view{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .15s;}
+  .sidebar-footer{margin-top:auto;padding:20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+  .btn-view{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;}
   .btn-view:hover{background:var(--accent-mid);}
+  .btn-logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:9px 16px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:13px;cursor:pointer;}
+  .btn-logout:hover{border-color:var(--danger);color:var(--danger);}
 
   /* MAIN */
-  .main{margin-left:240px;flex:1;padding:36px;max-width:880px;}
+  .main{margin-left:220px;flex:1;padding:36px;max-width:860px;}
   .page{display:none;} .page.active{display:block;}
   .page-header{margin-bottom:28px;}
   .page-title{font-size:22px;font-weight:600;letter-spacing:-.02em;}
@@ -42,166 +54,158 @@
 
   /* CARDS */
   .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px;}
-  .card-title{font-size:14px;font-weight:600;margin-bottom:18px;color:var(--text);padding-bottom:14px;border-bottom:1px solid var(--border);}
+  .card-title{font-size:14px;font-weight:600;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);}
 
   /* FORM */
   label{display:block;font-size:11px;color:var(--subtle);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
-  input[type=text],input[type=url],input[type=email],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:9px 12px;margin-bottom:14px;transition:border-color .15s;outline:none;}
+  input[type=text],input[type=url],input[type=email],input[type=number],input[type=password],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;padding:9px 12px;margin-bottom:14px;transition:border-color .15s;outline:none;}
   input:focus,textarea:focus,select:focus{border-color:var(--accent);}
-  textarea{resize:vertical;min-height:80px;}
+  textarea{resize:vertical;min-height:90px;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:6px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:1px solid;transition:all .15s;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:1px solid;transition:all .15s;line-height:1;}
   .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}
   .btn-primary:hover{background:var(--accent-mid);}
-  .btn-primary:disabled{opacity:.5;cursor:not-allowed;}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;}
   .btn-secondary{background:transparent;color:var(--text);border-color:var(--border-strong);}
   .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-edit{background:var(--accent-light);color:var(--accent);border-color:#b8cde0;}
+  .btn-edit:hover{background:#d5e5f2;}
   .btn-danger{background:var(--danger-bg);color:var(--danger);border-color:#fca5a5;}
   .btn-danger:hover{background:#fee2e2;}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
 
   /* PHOTO */
-  .photo-zone{border:1px dashed var(--border-strong);border-radius:var(--radius);padding:36px;text-align:center;cursor:pointer;transition:all .15s;margin-bottom:16px;}
+  .photo-zone{border:1px dashed var(--border-strong);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:all .15s;margin-bottom:16px;}
   .photo-zone:hover{border-color:var(--accent);background:var(--accent-light);}
-  .photo-preview{width:100px;height:125px;object-fit:cover;border-radius:6px;margin:0 auto 12px;display:block;}
+  .photo-preview{width:90px;height:112px;object-fit:cover;border-radius:6px;margin:0 auto 12px;display:block;}
   .photo-hint{color:var(--subtle);font-size:13px;}
   #file-input{display:none;}
 
-  /* LIST */
-  .list-item{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-  .li-title{font-weight:500;font-size:14px;}
+  /* LIST ITEMS */
+  .list-item{border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+  .list-item-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--bg);}
+  .li-info{flex:1;min-width:0;}
+  .li-title{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .li-sub{font-size:12px;color:var(--subtle);margin-top:2px;font-family:var(--mono);}
+  .li-actions{display:flex;gap:6px;flex-shrink:0;}
+
+  /* EDIT PANEL inside list item */
+  .edit-panel{display:none;padding:16px;background:var(--white);border-top:1px solid var(--border);}
+  .edit-panel.open{display:block;}
+  .edit-panel input,.edit-panel textarea,.edit-panel select{margin-bottom:10px;}
+  .edit-panel label{margin-bottom:5px;}
 
   /* ADD FORM */
-  .add-form{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:14px;display:none;}
+  .add-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:14px;display:none;}
   .add-form.open{display:block;}
+  .add-form input,.add-form textarea,.add-form select{margin-bottom:10px;}
 
-  /* SAVING INDICATOR */
+  /* SAVING */
   .saving{display:none;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-family:var(--mono);}
-  .saving.show{display:flex;}
+  .saving.show{display:inline-flex;}
   @keyframes spin{to{transform:rotate(360deg);}}
   .spin{animation:spin 1s linear infinite;}
 
   /* TOAST */
-  .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;transform:translateY(80px);opacity:0;transition:all .25s;z-index:999;}
+  .toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;transform:translateY(80px);opacity:0;transition:all .25s;z-index:9998;}
   .toast.show{transform:translateY(0);opacity:1;}
   .toast.ok{background:var(--success-bg);color:var(--success);border:1px solid #86efac;}
   .toast.err{background:var(--danger-bg);color:var(--danger);border:1px solid #fca5a5;}
 
-  .danger-card{border-color:#fca5a5;}
-
-  /* LOGIN */
-  #login-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;}
-  #login-screen.hidden{display:none;}
-  .login-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:40px;width:100%;max-width:380px;}
-  .login-logo{font-weight:600;font-size:15px;margin-bottom:6px;letter-spacing:-.01em;}
-  .login-sub{font-size:13px;color:var(--subtle);margin-bottom:32px;}
-  .login-error{font-size:13px;color:var(--danger);margin-top:-8px;margin-bottom:12px;display:none;}
-  .login-error.show{display:block;}
-  .login-btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:background .15s;}
-  .login-btn:hover{background:var(--accent-mid);}
-  .login-hint{font-size:11px;color:var(--subtle);text-align:center;margin-top:16px;font-family:var(--mono);}
-
-  /* SETUP BANNER */
-  .setup-banner{background:var(--accent-light);border:1px solid #b8cde0;border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--accent);display:none;}
-  .setup-banner.show{display:block;}
-  .setup-banner code{font-family:var(--mono);background:rgba(26,58,92,.08);padding:2px 6px;border-radius:3px;}
-
   @media(max-width:768px){
     .sidebar{position:relative;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--border);}
     .main{margin-left:0;padding:20px 16px;}
-    .row2{grid-template-columns:1fr;}
+    .row2,.row3{grid-template-columns:1fr;}
     body{flex-direction:column;}
   }
 </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
     <div class="login-logo">Panel de Administración</div>
     <div class="login-sub">CV — Emmanuel Hidalgo Rios</div>
     <label>Contraseña</label>
-    <input type="password" id="login-pwd" placeholder="••••••••"
-           onkeydown="if(event.key==='Enter') doLogin()">
+    <input type="password" id="login-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
     <div class="login-error" id="login-error">Contraseña incorrecta.</div>
     <button class="login-btn" onclick="doLogin()">Entrar</button>
     <div class="login-hint">Acceso restringido</div>
   </div>
 </div>
 
+<!-- SIDEBAR -->
 <nav class="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title">Panel Admin</div>
     <div class="sidebar-sub">CV — Emmanuel Hidalgo Rios</div>
   </div>
-  <div class="nav-section">
-    <div class="nav-label">Perfil</div>
-    <div class="nav-item active" onclick="showPage('foto',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      Foto y presentación
+
+  <div style="padding:12px 0;">
+    <div class="nav-item active" onclick="showPage('perfil',this)">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+      Perfil y foto
     </div>
     <div class="nav-item" onclick="showPage('redes',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
       Redes sociales
     </div>
-  </div>
-  <div class="nav-section">
-    <div class="nav-label">Contenido</div>
     <div class="nav-item" onclick="showPage('experiencia',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
       Experiencia
     </div>
     <div class="nav-item" onclick="showPage('habilidades',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       Habilidades
     </div>
     <div class="nav-item" onclick="showPage('educacion',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       Educación
     </div>
   </div>
-  <div class="nav-section">
-    <div class="nav-label">Sistema</div>
-    <div class="nav-item" onclick="showPage('config',this)">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41"/></svg>
-      Configuración
-    </div>
-  </div>
+
   <div class="sidebar-footer">
     <a class="btn-view" href="index.html" target="_blank">
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       Ver CV
     </a>
+    <button class="btn-logout" onclick="logout()">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Cerrar sesión
+    </button>
   </div>
 </nav>
 
+<!-- MAIN -->
 <main class="main">
 
-  <div class="setup-banner" id="setup-banner">
-    Configura tus credenciales de Supabase en <code>supabase.js</code> antes de continuar.
-    Ve a <code>supabase.com → Settings → API</code> y copia tu URL y anon key.
-  </div>
+  <!-- PERFIL -->
+  <div class="page active" id="page-perfil">
+    <div class="page-header">
+      <div class="page-title">Perfil y foto</div>
+      <div class="page-desc">Actualiza tu foto, descripción y datos de contacto.</div>
+    </div>
 
-  <!-- FOTO -->
-  <div class="page active" id="page-foto">
-    <div class="page-header"><div class="page-title">Foto y presentación</div><div class="page-desc">Actualiza tu foto de perfil y descripción principal.</div></div>
     <div class="card">
       <div class="card-title">Foto de perfil</div>
       <div class="photo-zone" onclick="document.getElementById('file-input').click()">
         <img class="photo-preview" id="photo-preview" src="" style="display:none">
         <div id="upload-hint" class="photo-hint">
-          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 10px;display:block;opacity:.35;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 8px;display:block;opacity:.3;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           Haz clic para subir tu foto<br>
-          <span style="font-size:12px;color:var(--subtle);">JPG o PNG · Recomendado 400×500 px</span>
+          <span style="font-size:12px;color:var(--subtle);">JPG o PNG — Recomendado 400×500 px</span>
         </div>
       </div>
       <input type="file" id="file-input" accept="image/*" onchange="handlePhoto(event)">
-      <div class="btn-row"><button class="btn btn-secondary" onclick="removePhoto()">Quitar foto</button></div>
+      <div class="btn-row"><button class="btn btn-danger" onclick="removePhoto()">Quitar foto</button></div>
     </div>
+
     <div class="card">
-      <div class="card-title">Datos de perfil</div>
+      <div class="card-title">Datos del perfil</div>
       <label>Descripción principal</label>
       <input type="text" id="p-role" placeholder="Project Manager · Superintendente de Obra">
       <div class="row2">
@@ -214,22 +218,28 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" id="btn-save-perfil" onclick="savePerfil()">Guardar cambios</button>
-        <span class="saving" id="saving-perfil"><svg class="spin" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".2"/><path d="M21 12a9 9 0 00-9-9"/></svg> Guardando...</span>
+        <span class="saving" id="saving-perfil">
+          <svg class="spin" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".2"/><path d="M21 12a9 9 0 00-9-9"/></svg>
+          Guardando...
+        </span>
       </div>
     </div>
   </div>
 
   <!-- REDES -->
   <div class="page" id="page-redes">
-    <div class="page-header"><div class="page-title">Redes sociales</div><div class="page-desc">Gestiona los botones de contacto en el CV.</div></div>
+    <div class="page-header">
+      <div class="page-title">Redes sociales</div>
+      <div class="page-desc">Edita o agrega los botones de contacto del CV.</div>
+    </div>
     <div class="card">
-      <div class="card-title">Enlaces activos</div>
+      <div class="card-title">Enlaces</div>
       <div id="social-list"><div style="color:var(--subtle);font-size:13px;">Cargando...</div></div>
-      <button class="btn btn-secondary" style="margin-top:4px;" onclick="toggle('add-social-form')">Agregar enlace</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleForm('add-social-form')">Agregar enlace</button>
       <div class="add-form" id="add-social-form">
         <div class="row2">
-          <div><label>Etiqueta</label><input type="text" id="s-label" placeholder="LinkedIn, PMI, etc."></div>
-          <div><label>Tipo de icono</label>
+          <div><label>Etiqueta</label><input type="text" id="s-label" placeholder="LinkedIn, PMI..."></div>
+          <div><label>Icono</label>
             <select id="s-icon">
               <option value="linkedin">LinkedIn</option>
               <option value="whatsapp">WhatsApp</option>
@@ -244,7 +254,7 @@
         <input type="url" id="s-url" placeholder="https://...">
         <div class="btn-row">
           <button class="btn btn-primary" onclick="addSocial()">Agregar</button>
-          <button class="btn btn-secondary" onclick="toggle('add-social-form')">Cancelar</button>
+          <button class="btn btn-secondary" onclick="toggleForm('add-social-form')">Cancelar</button>
         </div>
       </div>
     </div>
@@ -252,11 +262,14 @@
 
   <!-- EXPERIENCIA -->
   <div class="page" id="page-experiencia">
-    <div class="page-header"><div class="page-title">Experiencia profesional</div><div class="page-desc">Agrega o elimina entradas del historial laboral.</div></div>
+    <div class="page-header">
+      <div class="page-title">Experiencia profesional</div>
+      <div class="page-desc">Edita, agrega o elimina entradas del historial laboral.</div>
+    </div>
     <div class="card">
       <div class="card-title">Empleos</div>
       <div id="exp-list"><div style="color:var(--subtle);font-size:13px;">Cargando...</div></div>
-      <button class="btn btn-secondary" style="margin-top:4px;" onclick="toggle('add-exp-form')">Agregar experiencia</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleForm('add-exp-form')">Agregar experiencia</button>
       <div class="add-form" id="add-exp-form">
         <div class="row2">
           <div><label>Empresa</label><input type="text" id="e-company" placeholder="Nombre de la empresa"></div>
@@ -264,11 +277,11 @@
         </div>
         <label>Puesto</label>
         <input type="text" id="e-role" placeholder="Project Manager">
-        <label>Tareas principales (una por línea)</label>
-        <textarea id="e-tasks" rows="4" placeholder="Gestión de cronograma y presupuesto&#10;Coordinación con stakeholders&#10;Control de calidad y seguridad"></textarea>
+        <label>Tareas (una por línea)</label>
+        <textarea id="e-tasks" rows="4" placeholder="Gestión de cronograma&#10;Coordinación con stakeholders&#10;Control de calidad"></textarea>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="addExp()">Agregar</button>
-          <button class="btn btn-secondary" onclick="toggle('add-exp-form')">Cancelar</button>
+          <button class="btn btn-secondary" onclick="toggleForm('add-exp-form')">Cancelar</button>
         </div>
       </div>
     </div>
@@ -276,11 +289,14 @@
 
   <!-- HABILIDADES -->
   <div class="page" id="page-habilidades">
-    <div class="page-header"><div class="page-title">Habilidades y herramientas</div><div class="page-desc">Gestiona las competencias con nivel y porcentaje.</div></div>
+    <div class="page-header">
+      <div class="page-title">Habilidades y herramientas</div>
+      <div class="page-desc">Edita, agrega o elimina competencias.</div>
+    </div>
     <div class="card">
       <div class="card-title">Competencias</div>
       <div id="skills-list"><div style="color:var(--subtle);font-size:13px;">Cargando...</div></div>
-      <button class="btn btn-secondary" style="margin-top:4px;" onclick="toggle('add-skill-form')">Agregar habilidad</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleForm('add-skill-form')">Agregar habilidad</button>
       <div class="add-form" id="add-skill-form">
         <div class="row2">
           <div><label>Nombre</label><input type="text" id="sk-name" placeholder="MS Project"></div>
@@ -290,7 +306,7 @@
         <input type="number" id="sk-pct" min="0" max="100" placeholder="85">
         <div class="btn-row">
           <button class="btn btn-primary" onclick="addSkill()">Agregar</button>
-          <button class="btn btn-secondary" onclick="toggle('add-skill-form')">Cancelar</button>
+          <button class="btn btn-secondary" onclick="toggleForm('add-skill-form')">Cancelar</button>
         </div>
       </div>
     </div>
@@ -298,11 +314,14 @@
 
   <!-- EDUCACIÓN -->
   <div class="page" id="page-educacion">
-    <div class="page-header"><div class="page-title">Educación y certificaciones</div><div class="page-desc">Administra títulos, maestrías y certificaciones.</div></div>
+    <div class="page-header">
+      <div class="page-title">Educación y certificaciones</div>
+      <div class="page-desc">Edita, agrega o elimina títulos y certificaciones.</div>
+    </div>
     <div class="card">
       <div class="card-title">Formación académica</div>
       <div id="edu-list"><div style="color:var(--subtle);font-size:13px;">Cargando...</div></div>
-      <button class="btn btn-secondary" style="margin-top:4px;" onclick="toggle('add-edu-form')">Agregar</button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleForm('add-edu-form')">Agregar</button>
       <div class="add-form" id="add-edu-form">
         <div class="row2">
           <div><label>Año(s)</label><input type="text" id="ed-year" placeholder="2024–2027"></div>
@@ -314,32 +333,9 @@
         <input type="text" id="ed-school" placeholder="Project Management Institute">
         <div class="btn-row">
           <button class="btn btn-primary" onclick="addEdu()">Agregar</button>
-          <button class="btn btn-secondary" onclick="toggle('add-edu-form')">Cancelar</button>
+          <button class="btn btn-secondary" onclick="toggleForm('add-edu-form')">Cancelar</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- CONFIG -->
-  <div class="page" id="page-config">
-    <div class="page-header"><div class="page-title">Configuración</div><div class="page-desc">Conexión a Supabase y herramientas del sistema.</div></div>
-    <div class="card">
-      <div class="card-title">Estado de conexión</div>
-      <div id="conn-status" style="font-size:13px;color:var(--muted);margin-bottom:16px;">Verificando...</div>
-      <button class="btn btn-secondary" onclick="testConnection()">Probar conexión</button>
-    </div>
-    <div class="card">
-      <div class="card-title">Credenciales Supabase</div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Edita el archivo <code style="font-family:var(--mono);background:var(--surface);padding:2px 6px;border-radius:3px;">supabase.js</code> con tu URL y anon key. Los encuentras en:<br><strong style="color:var(--text);">supabase.com → tu proyecto → Settings → API</strong></p>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8;">
-        const SUPABASE_URL = '<span style="color:var(--accent);">https://TU_PROYECTO.supabase.co</span>';<br>
-        const SUPABASE_ANON_KEY = '<span style="color:var(--accent);">TU_ANON_KEY</span>';
-      </div>
-    </div>
-    <div class="card danger-card">
-      <div class="card-title" style="color:var(--danger);">Zona de riesgo</div>
-      <p style="color:var(--muted);margin-bottom:18px;font-size:13px;">Repoblación de tablas con los datos originales de Emmanuel. Solo usar si borraste datos por accidente.</p>
-      <button class="btn btn-danger" onclick="alert('Ejecuta schema.sql nuevamente en el SQL Editor de Supabase para repoblar los datos.')">Ver instrucciones de restauración</button>
     </div>
   </div>
 
@@ -349,86 +345,79 @@
 
 <script src="supabase.js"></script>
 <script>
-// ── LOGIN ──
-// Cambia esta contraseña por la que quieras usar
+// ── AUTH ──
 const ADMIN_PASSWORD = 'Emmanuel2026!';
 const SESSION_KEY    = 'cv_admin_auth';
 
-function checkAuth() {
-  if (sessionStorage.getItem(SESSION_KEY) !== 'ok') {
+function checkAuth(){
+  if(sessionStorage.getItem(SESSION_KEY)!=='ok'){
     document.getElementById('login-screen').classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
   } else {
     document.getElementById('login-screen').classList.add('hidden');
-    document.body.style.overflow = '';
   }
 }
 
-function doLogin() {
-  const pwd = document.getElementById('login-pwd').value;
-  if (pwd === ADMIN_PASSWORD) {
-    sessionStorage.setItem(SESSION_KEY, 'ok');
+function doLogin(){
+  const pwd=document.getElementById('login-pwd').value;
+  if(pwd===ADMIN_PASSWORD){
+    sessionStorage.setItem(SESSION_KEY,'ok');
     document.getElementById('login-screen').classList.add('hidden');
-    document.body.style.overflow = '';
     document.getElementById('login-error').classList.remove('show');
-    loadPerfil();
-    testConnection();
+    initPage();
   } else {
     document.getElementById('login-error').classList.add('show');
-    document.getElementById('login-pwd').value = '';
+    document.getElementById('login-pwd').value='';
     document.getElementById('login-pwd').focus();
   }
 }
 
+function logout(){
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
 // ── UTILS ──
-function toast(msg, type='ok') {
+function toast(msg,type='ok'){
   const t=document.getElementById('toast');
   t.textContent=msg; t.className=`toast ${type} show`;
   setTimeout(()=>t.classList.remove('show'),2800);
 }
 
-function toggle(id){ document.getElementById(id).classList.toggle('open'); }
+function toggleForm(id){ document.getElementById(id).classList.toggle('open'); }
 
-function showPage(id, el) {
+function showPage(id,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   el.classList.add('active');
-  loadPage(id);
+  const loaders={redes:loadSocial,experiencia:loadExp,habilidades:loadSkills,educacion:loadEdu};
+  if(loaders[id]) loaders[id]();
 }
 
-function saving(id, on) {
+function setSaving(id,on){
   const s=document.getElementById('saving-'+id);
   if(s) s.classList.toggle('show',on);
 }
 
-// ── CONNECTION TEST ──
-async function testConnection() {
-  const el=document.getElementById('conn-status');
-  el.textContent='Verificando...'; el.style.color='var(--muted)';
-  try {
-    await db.get('perfil');
-    el.innerHTML='<span style="color:var(--success);">Conexión exitosa con Supabase.</span>';
-    document.getElementById('setup-banner').classList.remove('show');
-  } catch(e) {
-    el.innerHTML=`<span style="color:var(--danger);">Error de conexión: ${e.message}. Verifica las credenciales en supabase.js</span>`;
-    document.getElementById('setup-banner').classList.add('show');
-  }
-}
-
-// ── LOAD PAGE ──
-function loadPage(id) {
-  if(id==='foto') loadPerfil();
-  if(id==='redes') loadSocial();
-  if(id==='experiencia') loadExp();
-  if(id==='habilidades') loadSkills();
-  if(id==='educacion') loadEdu();
-  if(id==='config') testConnection();
+// ── SUPABASE UPDATE helper ──
+async function dbUpdate(table,id,data){
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`,{
+    method:'PATCH',
+    headers:{
+      'apikey':SUPABASE_ANON_KEY,
+      'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type':'application/json',
+      'Prefer':'return=representation',
+    },
+    body:JSON.stringify(data)
+  });
+  if(!res.ok) throw new Error(`PATCH ${table} → ${res.status} ${await res.text()}`);
+  return res.json();
 }
 
 // ── PERFIL ──
-async function loadPerfil() {
-  try {
+async function loadPerfil(){
+  try{
     const rows=await db.get('perfil');
     const p=rows[0]||{};
     document.getElementById('p-role').value=p.role||'';
@@ -444,10 +433,10 @@ async function loadPerfil() {
   } catch(e){ toast('Error cargando perfil','err'); }
 }
 
-async function savePerfil() {
-  saving('perfil',true);
+async function savePerfil(){
+  setSaving('perfil',true);
   document.getElementById('btn-save-perfil').disabled=true;
-  try {
+  try{
     const photo=document.getElementById('photo-preview').src||'';
     await db.upsert('perfil',{
       id:1,
@@ -456,14 +445,14 @@ async function savePerfil() {
       email:document.getElementById('p-email').value,
       city:document.getElementById('p-city').value,
       languages:document.getElementById('p-lang').value,
-      photo: photo.startsWith('data:') ? photo : undefined,
+      ...(photo.startsWith('data:') && {photo}),
     });
     toast('Perfil actualizado');
-  } catch(e){ toast('Error guardando: '+e.message,'err'); }
-  finally { saving('perfil',false); document.getElementById('btn-save-perfil').disabled=false; }
+  } catch(e){ toast('Error: '+e.message,'err'); }
+  finally{ setSaving('perfil',false); document.getElementById('btn-save-perfil').disabled=false; }
 }
 
-function handlePhoto(e) {
+function handlePhoto(e){
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
   r.onload=async ev=>{
@@ -471,15 +460,13 @@ function handlePhoto(e) {
     document.getElementById('photo-preview').src=src;
     document.getElementById('photo-preview').style.display='block';
     document.getElementById('upload-hint').style.display='none';
-    try{
-      await db.upsert('perfil',{id:1,photo:src});
-      toast('Foto guardada');
-    } catch(e){ toast('Error guardando foto','err'); }
+    try{ await db.upsert('perfil',{id:1,photo:src}); toast('Foto guardada'); }
+    catch(e){ toast('Error guardando foto','err'); }
   };
   r.readAsDataURL(f);
 }
 
-async function removePhoto() {
+async function removePhoto(){
   try{
     await db.upsert('perfil',{id:1,photo:''});
     document.getElementById('photo-preview').style.display='none';
@@ -489,55 +476,109 @@ async function removePhoto() {
 }
 
 // ── SOCIAL ──
-async function loadSocial() {
-  try {
-    const rows=await db.get('social');
-    const sorted=rows.sort((a,b)=>a.ord-b.ord);
-    document.getElementById('social-list').innerHTML = sorted.length
-      ? sorted.map(s=>`
-        <div class="list-item">
-          <div><div class="li-title">${s.label}</div><div class="li-sub">${s.url}</div></div>
-          <button class="btn btn-danger" onclick="delSocial('${s.id}')">Eliminar</button>
+async function loadSocial(){
+  try{
+    const rows=(await db.get('social')).sort((a,b)=>a.ord-b.ord);
+    document.getElementById('social-list').innerHTML = rows.length
+      ? rows.map(s=>`
+        <div class="list-item" id="si-${s.id}">
+          <div class="list-item-header">
+            <div class="li-info"><div class="li-title">${s.label}</div><div class="li-sub">${s.url}</div></div>
+            <div class="li-actions">
+              <button class="btn btn-edit" onclick="toggleEdit('se-${s.id}')">Editar</button>
+              <button class="btn btn-danger" onclick="delSocial('${s.id}')">Eliminar</button>
+            </div>
+          </div>
+          <div class="edit-panel" id="se-${s.id}">
+            <div class="row2">
+              <div><label>Etiqueta</label><input type="text" id="sel-${s.id}" value="${s.label}"></div>
+              <div><label>Icono</label>
+                <select id="sei-${s.id}">
+                  <option value="linkedin" ${s.icon==='linkedin'?'selected':''}>LinkedIn</option>
+                  <option value="whatsapp" ${s.icon==='whatsapp'?'selected':''}>WhatsApp</option>
+                  <option value="email" ${s.icon==='email'?'selected':''}>Correo</option>
+                  <option value="pmi" ${s.icon==='pmi'?'selected':''}>PMI</option>
+                  <option value="github" ${s.icon==='github'?'selected':''}>GitHub</option>
+                  <option value="web" ${s.icon==='web'?'selected':''}>Web / Otro</option>
+                </select>
+              </div>
+            </div>
+            <label>URL</label>
+            <input type="url" id="seu-${s.id}" value="${s.url}">
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="updateSocial('${s.id}')">Guardar</button>
+              <button class="btn btn-secondary" onclick="toggleEdit('se-${s.id}')">Cancelar</button>
+            </div>
+          </div>
         </div>`).join('')
-      : '<p style="color:var(--subtle);font-size:13px;">Sin enlaces configurados.</p>';
+      : '<p style="color:var(--subtle);font-size:13px;">Sin enlaces.</p>';
   } catch(e){ toast('Error cargando redes','err'); }
 }
 
-async function addSocial() {
+async function addSocial(){
   const label=document.getElementById('s-label').value.trim();
   const url=document.getElementById('s-url').value.trim();
   const icon=document.getElementById('s-icon').value;
   if(!label||!url) return toast('Completa etiqueta y URL','err');
   try{
     await db.upsert('social',{label,url,icon,ord:99});
-    toast('Enlace agregado');
-    await loadSocial();
-    toggle('add-social-form');
+    toast('Enlace agregado'); await loadSocial();
+    toggleForm('add-social-form');
     ['s-label','s-url'].forEach(id=>document.getElementById(id).value='');
   } catch(e){ toast('Error: '+e.message,'err'); }
 }
 
-async function delSocial(id) {
-  try{ await db.del('social',id); toast('Enlace eliminado'); await loadSocial(); }
+async function updateSocial(id){
+  try{
+    await dbUpdate('social',id,{
+      label:document.getElementById('sel-'+id).value,
+      url:document.getElementById('seu-'+id).value,
+      icon:document.getElementById('sei-'+id).value,
+    });
+    toast('Enlace actualizado'); await loadSocial();
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+async function delSocial(id){
+  if(!confirm('¿Eliminar este enlace?')) return;
+  try{ await db.del('social',id); toast('Eliminado'); await loadSocial(); }
   catch(e){ toast('Error','err'); }
 }
 
 // ── EXPERIENCIA ──
-async function loadExp() {
-  try {
-    const rows=await db.get('experiencia');
-    const sorted=rows.sort((a,b)=>a.ord-b.ord);
-    document.getElementById('exp-list').innerHTML = sorted.length
-      ? sorted.map(e=>`
-        <div class="list-item">
-          <div><div class="li-title">${e.company}</div><div class="li-sub">${e.role||''} · ${e.dates||''}</div></div>
-          <button class="btn btn-danger" onclick="delExp('${e.id}')">Eliminar</button>
+async function loadExp(){
+  try{
+    const rows=(await db.get('experiencia')).sort((a,b)=>a.ord-b.ord);
+    document.getElementById('exp-list').innerHTML = rows.length
+      ? rows.map(e=>`
+        <div class="list-item" id="ei-${e.id}">
+          <div class="list-item-header">
+            <div class="li-info"><div class="li-title">${e.company}</div><div class="li-sub">${e.role||''} · ${e.dates||''}</div></div>
+            <div class="li-actions">
+              <button class="btn btn-edit" onclick="toggleEdit('ee-${e.id}')">Editar</button>
+              <button class="btn btn-danger" onclick="delExp('${e.id}')">Eliminar</button>
+            </div>
+          </div>
+          <div class="edit-panel" id="ee-${e.id}">
+            <div class="row2">
+              <div><label>Empresa</label><input type="text" id="ec-${e.id}" value="${esc(e.company)}"></div>
+              <div><label>Periodo</label><input type="text" id="ed-${e.id}" value="${esc(e.dates||'')}"></div>
+            </div>
+            <label>Puesto</label>
+            <input type="text" id="er-${e.id}" value="${esc(e.role||'')}">
+            <label>Tareas (una por línea)</label>
+            <textarea id="et-${e.id}" rows="5">${(e.tasks||[]).join('\n')}</textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="updateExp('${e.id}')">Guardar</button>
+              <button class="btn btn-secondary" onclick="toggleEdit('ee-${e.id}')">Cancelar</button>
+            </div>
+          </div>
         </div>`).join('')
-      : '<p style="color:var(--subtle);font-size:13px;">Sin experiencia registrada.</p>';
+      : '<p style="color:var(--subtle);font-size:13px;">Sin experiencia.</p>';
   } catch(e){ toast('Error cargando experiencia','err'); }
 }
 
-async function addExp() {
+async function addExp(){
   const company=document.getElementById('e-company').value.trim();
   const dates=document.getElementById('e-dates').value.trim();
   const role=document.getElementById('e-role').value.trim();
@@ -545,69 +586,124 @@ async function addExp() {
   if(!company||!role) return toast('Empresa y puesto son obligatorios','err');
   try{
     await db.upsert('experiencia',{dates,company,role,tasks,ord:0});
-    toast('Experiencia agregada');
-    await loadExp();
-    toggle('add-exp-form');
+    toast('Experiencia agregada'); await loadExp();
+    toggleForm('add-exp-form');
     ['e-company','e-dates','e-role','e-tasks'].forEach(id=>document.getElementById(id).value='');
   } catch(e){ toast('Error: '+e.message,'err'); }
 }
 
-async function delExp(id) {
+async function updateExp(id){
+  try{
+    const tasks=document.getElementById('et-'+id).value.trim().split('\n').filter(Boolean);
+    await dbUpdate('experiencia',id,{
+      company:document.getElementById('ec-'+id).value,
+      dates:document.getElementById('ed-'+id).value,
+      role:document.getElementById('er-'+id).value,
+      tasks,
+    });
+    toast('Experiencia actualizada'); await loadExp();
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+async function delExp(id){
   if(!confirm('¿Eliminar esta experiencia?')) return;
   try{ await db.del('experiencia',id); toast('Eliminado'); await loadExp(); }
   catch(e){ toast('Error','err'); }
 }
 
 // ── HABILIDADES ──
-async function loadSkills() {
-  try {
-    const rows=await db.get('habilidades');
-    const sorted=rows.sort((a,b)=>a.ord-b.ord);
-    document.getElementById('skills-list').innerHTML = sorted.length
-      ? sorted.map(s=>`
-        <div class="list-item">
-          <div><div class="li-title">${s.name}</div><div class="li-sub">${s.level||''} · ${s.pct}%</div></div>
-          <button class="btn btn-danger" onclick="delSkill('${s.id}')">Eliminar</button>
+async function loadSkills(){
+  try{
+    const rows=(await db.get('habilidades')).sort((a,b)=>a.ord-b.ord);
+    document.getElementById('skills-list').innerHTML = rows.length
+      ? rows.map(s=>`
+        <div class="list-item" id="ski-${s.id}">
+          <div class="list-item-header">
+            <div class="li-info"><div class="li-title">${s.name}</div><div class="li-sub">${s.level||''} · ${s.pct}%</div></div>
+            <div class="li-actions">
+              <button class="btn btn-edit" onclick="toggleEdit('ske-${s.id}')">Editar</button>
+              <button class="btn btn-danger" onclick="delSkill('${s.id}')">Eliminar</button>
+            </div>
+          </div>
+          <div class="edit-panel" id="ske-${s.id}">
+            <div class="row3">
+              <div><label>Nombre</label><input type="text" id="skn-${s.id}" value="${esc(s.name)}"></div>
+              <div><label>Nivel</label><input type="text" id="skl-${s.id}" value="${esc(s.level||'')}"></div>
+              <div><label>Porcentaje</label><input type="number" id="skp-${s.id}" min="0" max="100" value="${s.pct}"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="updateSkill('${s.id}')">Guardar</button>
+              <button class="btn btn-secondary" onclick="toggleEdit('ske-${s.id}')">Cancelar</button>
+            </div>
+          </div>
         </div>`).join('')
-      : '<p style="color:var(--subtle);font-size:13px;">Sin habilidades registradas.</p>';
+      : '<p style="color:var(--subtle);font-size:13px;">Sin habilidades.</p>';
   } catch(e){ toast('Error cargando habilidades','err'); }
 }
 
-async function addSkill() {
+async function addSkill(){
   const name=document.getElementById('sk-name').value.trim();
   const level=document.getElementById('sk-level').value.trim();
   const pct=parseInt(document.getElementById('sk-pct').value)||80;
   if(!name) return toast('El nombre es obligatorio','err');
   try{
     await db.upsert('habilidades',{name,level,pct,ord:99});
-    toast('Habilidad agregada');
-    await loadSkills();
-    toggle('add-skill-form');
+    toast('Habilidad agregada'); await loadSkills();
+    toggleForm('add-skill-form');
     ['sk-name','sk-level','sk-pct'].forEach(id=>document.getElementById(id).value='');
   } catch(e){ toast('Error: '+e.message,'err'); }
 }
 
-async function delSkill(id) {
+async function updateSkill(id){
+  try{
+    await dbUpdate('habilidades',id,{
+      name:document.getElementById('skn-'+id).value,
+      level:document.getElementById('skl-'+id).value,
+      pct:parseInt(document.getElementById('skp-'+id).value)||0,
+    });
+    toast('Habilidad actualizada'); await loadSkills();
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+async function delSkill(id){
   try{ await db.del('habilidades',id); toast('Eliminado'); await loadSkills(); }
   catch(e){ toast('Error','err'); }
 }
 
 // ── EDUCACIÓN ──
-async function loadEdu() {
-  try {
-    const rows=await db.get('educacion');
-    const sorted=rows.sort((a,b)=>a.ord-b.ord);
-    document.getElementById('edu-list').innerHTML = sorted.length
-      ? sorted.map(e=>`
-        <div class="list-item">
-          <div><div class="li-title">${e.degree}</div><div class="li-sub">${e.school||''} · ${e.year||''} · ${e.country||''}</div></div>
-          <button class="btn btn-danger" onclick="delEdu('${e.id}')">Eliminar</button>
+async function loadEdu(){
+  try{
+    const rows=(await db.get('educacion')).sort((a,b)=>a.ord-b.ord);
+    document.getElementById('edu-list').innerHTML = rows.length
+      ? rows.map(e=>`
+        <div class="list-item" id="edui-${e.id}">
+          <div class="list-item-header">
+            <div class="li-info"><div class="li-title">${e.degree}</div><div class="li-sub">${e.school||''} · ${e.year||''}</div></div>
+            <div class="li-actions">
+              <button class="btn btn-edit" onclick="toggleEdit('edue-${e.id}')">Editar</button>
+              <button class="btn btn-danger" onclick="delEdu('${e.id}')">Eliminar</button>
+            </div>
+          </div>
+          <div class="edit-panel" id="edue-${e.id}">
+            <div class="row2">
+              <div><label>Año(s)</label><input type="text" id="eduy-${e.id}" value="${esc(e.year||'')}"></div>
+              <div><label>País</label><input type="text" id="educo-${e.id}" value="${esc(e.country||'')}"></div>
+            </div>
+            <label>Título / Certificación</label>
+            <input type="text" id="edud-${e.id}" value="${esc(e.degree)}">
+            <label>Institución</label>
+            <input type="text" id="edus-${e.id}" value="${esc(e.school||'')}">
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="updateEdu('${e.id}')">Guardar</button>
+              <button class="btn btn-secondary" onclick="toggleEdit('edue-${e.id}')">Cancelar</button>
+            </div>
+          </div>
         </div>`).join('')
-      : '<p style="color:var(--subtle);font-size:13px;">Sin formación registrada.</p>';
+      : '<p style="color:var(--subtle);font-size:13px;">Sin formación.</p>';
   } catch(e){ toast('Error cargando educación','err'); }
 }
 
-async function addEdu() {
+async function addEdu(){
   const year=document.getElementById('ed-year').value.trim();
   const degree=document.getElementById('ed-degree').value.trim();
   const school=document.getElementById('ed-school').value.trim();
@@ -615,24 +711,49 @@ async function addEdu() {
   if(!degree||!school) return toast('Título e institución son obligatorios','err');
   try{
     await db.upsert('educacion',{year,degree,school,country,ord:99});
-    toast('Formación agregada');
-    await loadEdu();
-    toggle('add-edu-form');
+    toast('Formación agregada'); await loadEdu();
+    toggleForm('add-edu-form');
     ['ed-year','ed-degree','ed-school','ed-country'].forEach(id=>document.getElementById(id).value='');
   } catch(e){ toast('Error: '+e.message,'err'); }
 }
 
-async function delEdu(id) {
+async function updateEdu(id){
+  try{
+    await dbUpdate('educacion',id,{
+      year:document.getElementById('eduy-'+id).value,
+      degree:document.getElementById('edud-'+id).value,
+      school:document.getElementById('edus-'+id).value,
+      country:document.getElementById('educo-'+id).value,
+    });
+    toast('Formación actualizada'); await loadEdu();
+  } catch(e){ toast('Error: '+e.message,'err'); }
+}
+
+async function delEdu(id){
+  if(!confirm('¿Eliminar esta entrada?')) return;
   try{ await db.del('educacion',id); toast('Eliminado'); await loadEdu(); }
   catch(e){ toast('Error','err'); }
 }
 
-// ── INIT ──
-checkAuth();
-if (sessionStorage.getItem(SESSION_KEY) === 'ok') {
-  loadPerfil();
-  testConnection();
+// ── EDIT TOGGLE ──
+function toggleEdit(id){
+  document.getElementById(id).classList.toggle('open');
 }
+
+// ── ESCAPE HTML ──
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── INIT ──
+function initPage(){
+  loadPerfil();
+}
+
+checkAuth();
+if(sessionStorage.getItem(SESSION_KEY)==='ok') initPage();
+
+document.getElementById('login-pwd').addEventListener('keydown', e => {
+  if(e.key==='Enter') doLogin();
+});
 </script>
 </body>
 </html>
