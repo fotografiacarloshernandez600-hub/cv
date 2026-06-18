@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Panel Admin — CV Emmanuel Hidalgo Rios</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +90,18 @@
 
   .danger-card{border-color:#fca5a5;}
 
+  /* LOGIN */
+  #login-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;}
+  #login-screen.hidden{display:none;}
+  .login-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:40px;width:100%;max-width:380px;}
+  .login-logo{font-weight:600;font-size:15px;margin-bottom:6px;letter-spacing:-.01em;}
+  .login-sub{font-size:13px;color:var(--subtle);margin-bottom:32px;}
+  .login-error{font-size:13px;color:var(--danger);margin-top:-8px;margin-bottom:12px;display:none;}
+  .login-error.show{display:block;}
+  .login-btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:background .15s;}
+  .login-btn:hover{background:var(--accent-mid);}
+  .login-hint{font-size:11px;color:var(--subtle);text-align:center;margin-top:16px;font-family:var(--mono);}
+
   /* SETUP BANNER */
   .setup-banner{background:var(--accent-light);border:1px solid #b8cde0;border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--accent);display:none;}
   .setup-banner.show{display:block;}
@@ -103,6 +116,20 @@
 </style>
 </head>
 <body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Panel de Administración</div>
+    <div class="login-sub">CV — Emmanuel Hidalgo Rios</div>
+    <label>Contraseña</label>
+    <input type="password" id="login-pwd" placeholder="••••••••"
+           onkeydown="if(event.key==='Enter') doLogin()">
+    <div class="login-error" id="login-error">Contraseña incorrecta.</div>
+    <button class="login-btn" onclick="doLogin()">Entrar</button>
+    <div class="login-hint">Acceso restringido</div>
+  </div>
+</div>
 
 <nav class="sidebar">
   <div class="sidebar-header">
@@ -322,6 +349,37 @@
 
 <script src="supabase.js"></script>
 <script>
+// ── LOGIN ──
+// Cambia esta contraseña por la que quieras usar
+const ADMIN_PASSWORD = 'Emmanuel2026!';
+const SESSION_KEY    = 'cv_admin_auth';
+
+function checkAuth() {
+  if (sessionStorage.getItem(SESSION_KEY) !== 'ok') {
+    document.getElementById('login-screen').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  } else {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+}
+
+function doLogin() {
+  const pwd = document.getElementById('login-pwd').value;
+  if (pwd === ADMIN_PASSWORD) {
+    sessionStorage.setItem(SESSION_KEY, 'ok');
+    document.getElementById('login-screen').classList.add('hidden');
+    document.body.style.overflow = '';
+    document.getElementById('login-error').classList.remove('show');
+    loadPerfil();
+    testConnection();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+    document.getElementById('login-pwd').value = '';
+    document.getElementById('login-pwd').focus();
+  }
+}
+
 // ── UTILS ──
 function toast(msg, type='ok') {
   const t=document.getElementById('toast');
@@ -570,8 +628,11 @@ async function delEdu(id) {
 }
 
 // ── INIT ──
-loadPerfil();
-testConnection();
+checkAuth();
+if (sessionStorage.getItem(SESSION_KEY) === 'ok') {
+  loadPerfil();
+  testConnection();
+}
 </script>
 </body>
 </html>
